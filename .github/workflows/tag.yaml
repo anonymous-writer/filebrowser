@@ -33,17 +33,14 @@ jobs:
         run: npm ci && npm run build
         working-directory: frontend
 
-      # NEU: Frontend-Dateien in das Backend einbetten
       - name: Embed frontend into backend
         run: make embed-frontend
 
-      # NEU: Prüfen, ob die Dateien vorhanden sind
       - name: Verify embedded frontend
         run: |
-          echo "Checking frontend assets..."
-          test -f backend/internal/web/dist/index.html
+          echo "Checking embedded frontend..."
+          test -f backend/internal/web/dist/public/index.html
           find backend/internal/web/dist -type f | wc -l
-          echo "Frontend assets successfully prepared."
 
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7
