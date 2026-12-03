@@ -1,4 +1,3 @@
-
 name: Build ARM64
 
 on:
@@ -37,6 +36,17 @@ jobs:
         run: |
           npm ci
           npm run build
+
+      # Wichtig: Das Frontend muss vor dem Go-Build
+      # in backend/internal/web/dist eingebettet werden.
+      - name: Embed frontend into backend
+        run: make embed-frontend
+
+      - name: Verify embedded frontend
+        run: |
+          echo "Checking embedded frontend..."
+          test -f backend/internal/web/dist/public/index.html
+          find backend/internal/web/dist -type f | sort
 
       - name: Set up Go
         uses: actions/setup-go@v5
